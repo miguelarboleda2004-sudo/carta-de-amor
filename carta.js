@@ -150,12 +150,14 @@ function startSong() {
     youtubePlayer.src = url.href;
     player.replaceChildren(youtubePlayer);
   } else {
+    muted = false;
     sendSongCommand("playVideo");
-    if (!muted) sendSongCommand("unMute");
+    sendSongCommand("unMute");
   }
   songRequested = true;
   songPanel.classList.remove("hidden-by-default");
   musicButton.setAttribute("aria-expanded", "true");
+  musicButton.setAttribute("aria-label", "Silenciar canción");
   musicLabel.textContent = "Silenciar";
 }
 
@@ -168,12 +170,13 @@ function sendSongCommand(func) {
 }
 
 musicButton.addEventListener("click", () => {
-  if (!songRequested) return startSong();
+  if (!songRequested || songPanel.classList.contains("hidden-by-default")) return startSong();
   muted = !muted;
   sendSongCommand(muted ? "mute" : "unMute");
   if (!muted) sendSongCommand("playVideo");
   muteButton.textContent = muted ? "♪" : "I";
   muteButton.setAttribute("aria-label", muted ? "Activar sonido" : "Silenciar canción");
+  musicButton.setAttribute("aria-label", muted ? "Activar sonido" : "Silenciar canción");
   musicLabel.textContent = muted ? "Activar sonido" : "Silenciar";
 });
 
@@ -187,6 +190,7 @@ stopButton.addEventListener("click", () => {
   muteButton.setAttribute("aria-label", "Activar sonido");
   songPanel.classList.add("hidden-by-default");
   musicButton.setAttribute("aria-expanded", "false");
+  musicButton.setAttribute("aria-label", "Reproducir nuestra canción");
   musicLabel.textContent = "Nuestra canción";
 });
 
