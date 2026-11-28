@@ -37,6 +37,9 @@ let step = 0;
 let songRequested = false;
 let muted = false;
 let touchStartX = 0;
+let audioContext = null;
+let musicTimer = null;
+let musicGain = null;
 
 function photoPath(number) {
   return "recuerdos/" + String(number).padStart(2, "0") + ".webp";
@@ -120,6 +123,7 @@ function updatePosition(animate = true) {
   dots.innerHTML = names.map((_, i) => `<i class="${i === step ? "current" : ""}"></i>`).join("");
   const heading = page.querySelectorAll(".slide")[step]?.querySelector("h1");
   if (animate) heading?.focus({ preventScroll: true });
+  page.querySelectorAll(".slide").forEach((slide, index) => slide.classList.toggle("active-memory", step === index && step > 0));
   const arrows = page.querySelectorAll("[data-direction]");
   arrows.forEach(button => button.disabled = false);
 }
@@ -130,32 +134,52 @@ function go(nextStep) {
 }
 
 function startSong() {
-  if (!songRequested) {
-    songRequested = true;
-    const frame = document.createElement("iframe");
-    frame.title = "Ya Borracho de Herencia de Grandes";
-    frame.allow = "autoplay; encrypted-media; picture-in-picture";
-    frame.referrerPolicy = "strict-origin-when-cross-origin";
-    const url = new URL("https://www.youtube-nocookie.com/embed/7SsmyjVF1Oo");
-    url.search = new URLSearchParams({
-      autoplay: "1",
-      playsinline: "1",
-      rel: "0",
-      enablejsapi: "1",
-      origin: location.origin
-    });
-    frame.src = url.href;
-    player.append(frame);
-  } else {
-    player.firstElementChild?.contentWindow?.postMessage(JSON.stringify({ event: "command", func: "playVideo", args: [] }), "https://www.youtube-nocookie.com");
-  }
+  if (!songRequested) createSoftMusic();
+  else if (audioContext?.state === "suspended") audioContext.resume();
   songPanel.classList.remove("hidden-by-default");
   musicButton.setAttribute("aria-expanded", "true");
   musicLabel.textContent = "Silenciar";
 }
 
+function createSoftMusic() {
+  songRequested = true;
+  audioContext = new (window.AudioContext || window.webkitAudioContext)();
+  musicGain = audioContext.createGain();
+  musicGain.gain.value = muted ? 0 : 0.12;
+  musicGain.connect(audioContext.destination);
+
+  const melody = [261.63, 329.63, 392, 329.63, 293.66, 349.23, 440, 349.23];
+  let noteIndex = 0;
+
+  const playNote = () => {
+    if (!audioContext || !musicGain) return;
+    const now = audioContext.currentTime;
+    const oscillator = audioContext.createOscillator();
+    const envelope = audioContext.createGain();
+    oscillator.type = "sine";
+    oscillator.frequency.value = melody[noteIndex % melody.length];
+    envelope.gain.setValueAtTime(0.0001, now);
+    envelope.gain.exponentialRampToValueAtTime(0.25, now + 0.04);
+    envelope.gain.exponentialRampToValueAtTime(0.0001, now + 1.15);
+    oscillator.connect(envelope);
+    envelope.connect(musicGain);
+    oscillator.start(now);
+    oscillator.stop(now + 1.18);
+    noteIndex++;
+  };
+
+  playNote();
+  musicTimer = window.setInterval(playNote, 620);
+}
+
 function sendPlayerCommand(command) {
-  player.firstElementChild?.contentWindow?.postMessage(JSON.stringify({ event: "command", func: command, args: [] }), "https://www.youtube-nocookie.com");
+  if (!musicGain || !audioContext) return;
+  if (command === "mute") musicGain.gain.setTargetAtTime(0, audioContext.currentTime, 0.04);
+  if (command === "unMute") musicGain.gain.setTargetAtTime(0.12, audioContext.currentTime, 0.04);
+  if (command === "pauseVideo") {
+    if (musicTimer) window.clearInterval(musicTimer);
+    musicTimer = null;
+  }
 }
 
 musicButton.addEventListener("click", () => {
@@ -170,7 +194,10 @@ musicButton.addEventListener("click", () => {
 muteButton.addEventListener("click", () => musicButton.click());
 
 stopButton.addEventListener("click", () => {
-  sendPlayerCommand("pauseVideo");
+  muted = true;
+  sendPlayerCommand("mute");
+  muteButton.textContent = "♪";
+  muteButton.setAttribute("aria-label", "Activar sonido");
   songPanel.classList.add("hidden-by-default");
   musicButton.setAttribute("aria-expanded", "false");
   musicLabel.textContent = "Nuestra canción";
@@ -188,5 +215,18 @@ page.addEventListener("click", event => {
     go(step + Number(button.dataset.direction));
   }
 });
+
+document.addEventListener("keydown", event => {
+  if (event.key === "ArrowRight" || event.key === "PageDown") go(step + 1);
+  if (event.key === "ArrowLeft" || event.key === "PageUp") go(step - 1);
+});
+
+let wheelLocked = false;
+page.addEventListener("wheel", event => {
+  if (wheelLocked || Math.abs(event.deltaY) < 20) return;
+  wheelLocked = true;
+  go(step + (event.deltaY > 0 ? 1 : -1));
+  window.setTimeout(() => wheelLocked = false, 700);
+}, { passive: true });
 
 render();

@@ -6,6 +6,10 @@
 *{box-sizing:border-box}
 html,body{height:100%;overflow:hidden}
 body{margin:0;color:var(--ink);font:1rem/1.55 var(--sans);background:radial-gradient(circle at 12% 12%,#ffd9df 0 8%,transparent 32%),radial-gradient(circle at 88% 82%,#ffe3a5 0 7%,transparent 26%),linear-gradient(145deg,#fff8f4,#fdebed)}
+.floating-hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+.floating-hearts span{position:absolute;bottom:-50px;color:#ad315e55;font-size:clamp(18px,3vw,38px);animation:heartFloat 12s linear infinite}
+.floating-hearts span:nth-child(1){left:8%;animation-delay:-2s}.floating-hearts span:nth-child(2){left:28%;font-size:24px;animation-delay:-8s}.floating-hearts span:nth-child(3){left:58%;animation-delay:-5s}.floating-hearts span:nth-child(4){left:78%;font-size:22px;animation-delay:-10s}.floating-hearts span:nth-child(5){left:92%;animation-delay:-1s}
+@keyframes heartFloat{0%{transform:translateY(0) rotate(-12deg);opacity:0}12%{opacity:.8}70%{opacity:.55}100%{transform:translateY(-110vh) rotate(28deg);opacity:0}}
 button,a{touch-action:manipulation}
 button{font:inherit;cursor:pointer;color:inherit}
 button:focus-visible,a:focus-visible{outline:3px solid #5d235e;outline-offset:4px}
@@ -35,6 +39,11 @@ h1,h2,p,figure{margin:0}
 .cover-message,.memory-copy .message,.final-copy .message{max-width:430px;margin:28px 0 26px;color:#66505a;font-size:1.08rem;line-height:1.72}
 .primary{display:flex;align-items:center;justify-content:center;gap:12px;border:0;border-radius:999px;min-height:56px;padding:13px 28px;background:linear-gradient(135deg,var(--berry),#cf4d77);color:white;box-shadow:0 13px 28px #a92e5a38;font-weight:bold;font-size:1.02rem;transition:transform .2s,box-shadow .2s}
 .primary:hover{transform:translateY(-3px);box-shadow:0 16px 32px #a92e5a48}
+.primary:active{transform:translateY(0) scale(.97)}
+.slide.active-memory .memory-photo{animation:photoIn .75s cubic-bezier(.2,.75,.25,1) both}
+.slide.active-memory .memory-copy{animation:copyIn .8s .12s cubic-bezier(.2,.75,.25,1) both}
+@keyframes photoIn{from{opacity:0;transform:translate(-50%,-46%) scale(.88) rotate(-7deg)}to{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-2deg)}}
+@keyframes copyIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 .cover-art{position:relative;height:min(64vh,580px)}
 .cover-photo,.memory-photo{position:absolute;background:white;padding:12px 12px 46px;border-radius:3px;box-shadow:0 18px 40px #783d5938}
 .cover-photo img,.memory-photo img{width:100%;height:100%;display:block;object-fit:cover;border-radius:2px}
