@@ -10,8 +10,8 @@
   <meta name="description" content="Te escribí una carta. Ábrela cuando tengas un ratito para los dos.">
   <link rel="icon" href="sello.svg" type="image/svg+xml">
   <link rel="preload" href="tipos/instrument-regular.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="carta.css?v=c0434a8">
-  <script src="carta.js?v=c0434a8" defer></script>
+  <link rel="stylesheet" href="carta.css?v=music-fix-20261127">
+  <script src="carta.js?v=music-fix-20261127" defer></script>
 </head>
 <body>
   <div class="floating-hearts" aria-hidden="true">
@@ -61,7 +61,7 @@
         <button id="stop-song" type="button" aria-label="Cerrar música">×</button>
         <a class="song-open" id="open-song" href="https://www.youtube.com/watch?v=7SsmyjVF1Oo" target="_blank" rel="noopener" aria-label="Abrir Ya Borracho en YouTube">♪</a>
       </div>
-      <audio class="player" id="song-audio" src="recuerdos/ya-borracho.mp3" loop preload="auto"></audio>
+      <div class="player" id="player"></div>
     </section>
     <noscript>Activa JavaScript para abrir la carta y recorrer nuestros recuerdos.</noscript>
   </div>
