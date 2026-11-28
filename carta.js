@@ -28,7 +28,7 @@ const dots = document.querySelector("#dots");
 const musicButton = document.querySelector("#music-switch");
 const musicLabel = document.querySelector("#music-label");
 const songPanel = document.querySelector("#song-panel");
-const player = document.querySelector("#player");
+const songAudio = document.querySelector("#song-audio");
 const muteButton = document.querySelector("#mute-song");
 const stopButton = document.querySelector("#stop-song");
 const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -37,8 +37,6 @@ let step = 0;
 let songRequested = false;
 let muted = false;
 let touchStartX = 0;
-let youtubePlayer = null;
-let youtubeApiReady = false;
 
 function photoPath(number) {
   return "recuerdos/" + String(number).padStart(2, "0") + ".webp";
@@ -133,61 +131,20 @@ function go(nextStep) {
 }
 
 function startSong() {
-  if (!songRequested) createYouTubePlayer();
-  else if (youtubePlayer?.playVideo) youtubePlayer.playVideo();
+  songRequested = true;
+  songAudio.volume = muted ? 0 : 1;
+  songAudio.play().catch(() => {});
   songPanel.classList.remove("hidden-by-default");
   musicButton.setAttribute("aria-expanded", "true");
   musicLabel.textContent = "Silenciar";
 }
 
-function createYouTubePlayer() {
-  songRequested = true;
-  const url = new URL("https://www.youtube-nocookie.com/embed/7SsmyjVF1Oo");
-  url.search = new URLSearchParams({
-    autoplay: "1",
-    mute: "0",
-    playsinline: "1",
-    rel: "0",
-    enablejsapi: "1",
-    controls: "0",
-    disablekb: "1",
-    origin: location.origin
-  });
-
-  const frame = document.createElement("iframe");
-  frame.title = "Ya Borracho de Herencia de Grandes";
-  frame.allow = "autoplay; encrypted-media; picture-in-picture";
-  frame.referrerPolicy = "strict-origin-when-cross-origin";
-  frame.src = url.href;
-  frame.onload = () => {
-    sendPostCommand("unMute");
-    sendPostCommand("setVolume", [100]);
-    sendPostCommand("playVideo");
-  };
-  player.replaceChildren(frame);
-  youtubePlayer = frame;
-}
-
-function sendPlayerCommand(command) {
-  if (command === "mute") sendPostCommand("mute");
-  if (command === "unMute") sendPostCommand("unMute");
-  if (command === "pauseVideo") sendPostCommand("pauseVideo");
-  if (command === "playVideo") sendPostCommand("playVideo");
-}
-
-function sendPostCommand(func, args = []) {
-  youtubePlayer?.contentWindow?.postMessage(JSON.stringify({
-    event: "command",
-    func,
-    args
-  }), "https://www.youtube-nocookie.com");
-}
-
 musicButton.addEventListener("click", () => {
   if (!songRequested) return startSong();
-  sendPlayerCommand("playVideo");
   muted = !muted;
-  sendPlayerCommand(muted ? "mute" : "unMute");
+  if (muted) songAudio.pause();
+  else songAudio.play().catch(() => {});
+  songAudio.volume = muted ? 0 : 1;
   muteButton.textContent = muted ? "♪" : "I";
   muteButton.setAttribute("aria-label", muted ? "Activar sonido" : "Silenciar canción");
   musicLabel.textContent = muted ? "Activar sonido" : "Silenciar";
@@ -197,8 +154,7 @@ muteButton.addEventListener("click", () => musicButton.click());
 
 stopButton.addEventListener("click", () => {
   muted = true;
-  sendPlayerCommand("pauseVideo");
-  sendPlayerCommand("mute");
+  songAudio.pause();
   muteButton.textContent = "♪";
   muteButton.setAttribute("aria-label", "Activar sonido");
   songPanel.classList.add("hidden-by-default");
