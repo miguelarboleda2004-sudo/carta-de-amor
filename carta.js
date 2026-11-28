@@ -187,6 +187,7 @@ function sendPlayerCommand(command) {
 
 musicButton.addEventListener("click", () => {
   if (!songRequested) return startSong();
+  if (youtubePlayer?.playVideo) youtubePlayer.playVideo();
   muted = !muted;
   sendPlayerCommand(muted ? "mute" : "unMute");
   muteButton.textContent = muted ? "♪" : "I";
@@ -198,6 +199,7 @@ muteButton.addEventListener("click", () => musicButton.click());
 
 stopButton.addEventListener("click", () => {
   muted = true;
+  sendPlayerCommand("pauseVideo");
   sendPlayerCommand("mute");
   muteButton.textContent = "♪";
   muteButton.setAttribute("aria-label", "Activar sonido");
