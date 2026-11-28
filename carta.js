@@ -37,9 +37,8 @@ let step = 0;
 let songRequested = false;
 let muted = false;
 let touchStartX = 0;
-let audioContext = null;
-let musicTimer = null;
-let musicGain = null;
+let youtubePlayer = null;
+let youtubeApiReady = false;
 
 function photoPath(number) {
   return "recuerdos/" + String(number).padStart(2, "0") + ".webp";
@@ -134,52 +133,56 @@ function go(nextStep) {
 }
 
 function startSong() {
-  if (!songRequested) createSoftMusic();
-  else if (audioContext?.state === "suspended") audioContext.resume();
+  if (!songRequested) createYouTubePlayer();
+  else if (youtubePlayer?.playVideo) youtubePlayer.playVideo();
   songPanel.classList.remove("hidden-by-default");
   musicButton.setAttribute("aria-expanded", "true");
   musicLabel.textContent = "Silenciar";
 }
 
-function createSoftMusic() {
+function createYouTubePlayer() {
   songRequested = true;
-  audioContext = new (window.AudioContext || window.webkitAudioContext)();
-  musicGain = audioContext.createGain();
-  musicGain.gain.value = muted ? 0 : 0.12;
-  musicGain.connect(audioContext.destination);
-
-  const melody = [261.63, 329.63, 392, 329.63, 293.66, 349.23, 440, 349.23];
-  let noteIndex = 0;
-
-  const playNote = () => {
-    if (!audioContext || !musicGain) return;
-    const now = audioContext.currentTime;
-    const oscillator = audioContext.createOscillator();
-    const envelope = audioContext.createGain();
-    oscillator.type = "sine";
-    oscillator.frequency.value = melody[noteIndex % melody.length];
-    envelope.gain.setValueAtTime(0.0001, now);
-    envelope.gain.exponentialRampToValueAtTime(0.25, now + 0.04);
-    envelope.gain.exponentialRampToValueAtTime(0.0001, now + 1.15);
-    oscillator.connect(envelope);
-    envelope.connect(musicGain);
-    oscillator.start(now);
-    oscillator.stop(now + 1.18);
-    noteIndex++;
+  const createPlayer = () => {
+    youtubePlayer = new YT.Player("player", {
+      height: "1",
+      width: "1",
+      videoId: "7SsmyjVF1Oo",
+      playerVars: {
+        autoplay: 1,
+        playsinline: 1,
+        rel: 0,
+        origin: location.origin,
+        controls: 0,
+        disablekb: 1
+      },
+      events: {
+        onReady: event => {
+          event.target.setVolume(100);
+          if (muted) event.target.mute();
+          event.target.playVideo();
+        }
+      }
+    });
   };
 
-  playNote();
-  musicTimer = window.setInterval(playNote, 620);
+  if (window.YT?.Player) {
+    createPlayer();
+  } else {
+    window.onYouTubeIframeAPIReady = () => {
+      youtubeApiReady = true;
+      createPlayer();
+    };
+    const script = document.createElement("script");
+    script.src = "https://www.youtube.com/iframe_api";
+    document.head.append(script);
+  }
 }
 
 function sendPlayerCommand(command) {
-  if (!musicGain || !audioContext) return;
-  if (command === "mute") musicGain.gain.setTargetAtTime(0, audioContext.currentTime, 0.04);
-  if (command === "unMute") musicGain.gain.setTargetAtTime(0.12, audioContext.currentTime, 0.04);
-  if (command === "pauseVideo") {
-    if (musicTimer) window.clearInterval(musicTimer);
-    musicTimer = null;
-  }
+  if (!youtubePlayer) return;
+  if (command === "mute") youtubePlayer.mute();
+  if (command === "unMute") youtubePlayer.unMute();
+  if (command === "pauseVideo") youtubePlayer.pauseVideo();
 }
 
 musicButton.addEventListener("click", () => {
