@@ -10,8 +10,8 @@
   <meta name="description" content="Te escribí una carta. Ábrela cuando tengas un ratito para los dos.">
   <link rel="icon" href="sello.svg" type="image/svg+xml">
   <link rel="preload" href="tipos/instrument-regular.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="carta.css?v=responsive-fit-20261127">
-  <script src="carta.js?v=responsive-fit-20261127" defer></script>
+  <link rel="stylesheet" href="carta.css?v=otro-ratico-1">
+  <script src="carta.js?v=otro-ratico-1" defer></script>
 </head>
 <body>
   <div class="floating-hearts" aria-hidden="true">
@@ -35,20 +35,20 @@
     </header>
     <main id="letter">
       <div id="page">
-        <article class="spread cover" aria-labelledby="page-title">
-          <div class="words">
+        <div class="deck"><div class="track">
+        <article class="slide cover" aria-labelledby="cover-title">
+          <div class="cover-copy">
             <p class="eyebrow"><span></span>De mí, para ti</p>
-            <h1 id="page-title" tabindex="-1">Te guardo<br><em>aquí.</em><svg class="ink-heart" viewBox="0 0 72 70" fill="none" aria-hidden="true"><path d="M29 58C17 43 6 26 10 17c4-9 16-5 21 8C36 7 51 3 57 12c9 12-13 35-28 46Z" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 61c8-5 26-17 37-34" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></svg></h1>
-            <p class="message">Amor, estaba mirando nuestras fotos y terminé sonriéndole al celular. Junté mis favoritas y te escribí lo que me dieron ganas de decirte.</p>
-            <button class="primary" type="button" data-move="open"><svg class="icon"><use href="#envelope"/></svg>Abrir mi carta</button>
+            <h1 id="cover-title" tabindex="-1">Te guardo <em>aquí.</em></h1>
+            <p class="cover-message">Amor, estaba mirando nuestras fotos y terminé sonriéndole al celular. Junté mis favoritas y te escribí lo que me dieron ganas de decirte.</p>
+            <button class="primary" type="button" id="start-letter"><svg class="icon" aria-hidden="true"><use href="#play"/></svg>Comenzar con música</button>
           </div>
-          <div class="keepsakes" aria-label="Dos fotos nuestras">
-            <div class="postcard" aria-hidden="true"><span>Carte postale</span><i></i></div>
-            <figure class="snapshot back"><img src="recuerdos/14.webp" alt="Los dos sentados en el pasto bajo un cielo azul"><figcaption>Al solecito</figcaption></figure>
-            <figure class="snapshot front"><i class="tape" aria-hidden="true"></i><img fetchpriority="high" src="recuerdos/01.webp" alt="Nuestra selfie frente al espejo, con una sonrisa"><figcaption>Tú y yo <span>♡</span></figcaption></figure>
-            <img class="postmark" src="matasellos.svg" alt="" aria-hidden="true">
+          <div class="cover-art" aria-label="Dos fotos nuestras">
+            <figure class="cover-photo main"><img fetchpriority="high" src="recuerdos/01.webp" alt="Nuestra selfie frente al espejo"><figcaption class="photo-title">Tú y yo ♡</figcaption></figure>
+            <figure class="cover-photo side"><img src="recuerdos/14.webp" alt="Los dos sentados en el pasto bajo un cielo azul"><figcaption class="photo-title">Al solecito</figcaption></figure>
           </div>
         </article>
+        </div></div>
       </div>
       <footer class="letter-footer">
         <div class="progress"><span id="where">Portada</span><div class="dots" id="dots" aria-hidden="true"></div></div>

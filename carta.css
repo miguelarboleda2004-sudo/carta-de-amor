@@ -10,6 +10,9 @@ body{margin:0;color:var(--ink);font:1rem/1.55 var(--sans);background:radial-grad
 .floating-hearts span{position:absolute;bottom:-50px;color:#ad315e55;font-size:clamp(18px,3vw,38px);animation:heartFloat 12s linear infinite}
 .floating-hearts span:nth-child(1){left:8%;animation-delay:-2s}.floating-hearts span:nth-child(2){left:28%;font-size:24px;animation-delay:-8s}.floating-hearts span:nth-child(3){left:58%;animation-delay:-5s}.floating-hearts span:nth-child(4){left:78%;font-size:22px;animation-delay:-10s}.floating-hearts span:nth-child(5){left:92%;animation-delay:-1s}
 @keyframes heartFloat{0%{transform:translateY(0) rotate(-12deg);opacity:0}12%{opacity:.8}70%{opacity:.55}100%{transform:translateY(-110vh) rotate(28deg);opacity:0}}
+@keyframes glowBreathe{0%,100%{transform:translate(-50%,-50%) scale(.94);opacity:.52}50%{transform:translate(-50%,-50%) scale(1.06);opacity:.82}}
+@keyframes heartPulse{0%,100%{transform:scale(.88) rotate(-8deg)}50%{transform:scale(1.16) rotate(8deg)}}
+@keyframes dotPulse{0%,100%{box-shadow:0 0 0 0 #ad315e00}50%{box-shadow:0 0 0 4px #ad315e22}}
 button,a{touch-action:manipulation}
 button{font:inherit;cursor:pointer;color:inherit}
 button:focus-visible,a:focus-visible{outline:3px solid #5d235e;outline-offset:4px}
@@ -22,13 +25,19 @@ button:focus-visible,a:focus-visible{outline:3px solid #5d235e;outline-offset:4p
 .wordmark{display:flex;align-items:center;gap:10px;font:1.8rem/1 var(--serif)}
 .brandmark{width:42px;height:38px;color:var(--berry)}
 .music-switch{display:flex;align-items:center;gap:9px;border:0;border-radius:999px;padding:11px 16px;background:#fff;color:var(--berry);box-shadow:0 8px 24px #7c315222;font-weight:bold}
-.music-switch[aria-expanded=true]{background:var(--berry);color:white}
+.music-switch[aria-pressed=true]{background:var(--berry);color:white}
 #letter{position:relative;min-height:0;overflow:hidden;display:grid;grid-template-rows:minmax(0,1fr) auto}
 #page{height:100%;min-height:0;overflow:hidden}
 .deck{height:100%;width:100%;overflow:hidden}
 .track{height:100%;display:flex;transition:transform .65s cubic-bezier(.22,.75,.25,1)}
-.slide{position:relative;min-width:100%;height:100%;display:grid;grid-template-columns:.94fr 1.06fr;align-items:center;gap:clamp(24px,5vw,70px);padding:28px 0}
-.slide.memory{grid-template-columns:1.08fr .92fr}
+.slide{position:relative;flex:0 0 100%;min-width:0;height:100%;display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);align-items:center;gap:clamp(24px,5vw,70px);padding:28px 0}
+.slide.memory{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);grid-template-rows:minmax(0,1fr)}
+.slide.memory::before{content:"";position:absolute;z-index:0;left:50%;top:50%;width:clamp(240px,42vw,520px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fbd9d8 0%,#ffe8b788 48%,transparent 72%);filter:blur(4px);opacity:.72;pointer-events:none;animation:glowBreathe 6s ease-in-out infinite}
+.slide.memory:nth-child(3n+1)::before{background:radial-gradient(circle,#d9eff0 0%,#fde1e9a6 48%,transparent 72%)}
+.slide.memory:nth-child(3n+2)::before{background:radial-gradient(circle,#ffe3a5 0%,#fbd9d899 48%,transparent 72%)}
+.slide.memory:nth-child(3n)::before{background:radial-gradient(circle,#fad0e5 0%,#dcefeb99 48%,transparent 72%)}
+.photo-space,.memory-copy{z-index:1}
+.photo-space{align-self:stretch;min-height:0;min-width:0;display:grid;place-items:center;container-type:size}
 .cover{grid-template-columns:.95fr 1.05fr}
 .cover-copy,.memory-copy,.final-copy{position:relative}
 .eyebrow{display:flex;align-items:center;gap:11px;margin:0 0 18px;color:var(--berry);font:bold .75rem/1.4 "Courier New",monospace;letter-spacing:.14em;text-transform:uppercase}
@@ -42,7 +51,7 @@ h1,h2,p,figure{margin:0}
 .primary:active{transform:translateY(0) scale(.97)}
 .slide.active-memory .memory-photo{animation:photoIn .75s cubic-bezier(.2,.75,.25,1) both}
 .slide.active-memory .memory-copy{animation:copyIn .8s .12s cubic-bezier(.2,.75,.25,1) both}
-@keyframes photoIn{from{opacity:0;transform:translate(-50%,-46%) scale(.88) rotate(-7deg)}to{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-2deg)}}
+@keyframes photoIn{from{opacity:0;transform:translateY(14px) scale(.96) rotate(-5deg)}to{opacity:1;transform:rotate(-2deg)}}
 @keyframes copyIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 .cover-art{position:relative;height:min(64vh,580px)}
 .cover-photo,.memory-photo{position:absolute;background:white;padding:12px 12px 46px;border-radius:3px;box-shadow:0 18px 40px #783d5938}
@@ -50,11 +59,13 @@ h1,h2,p,figure{margin:0}
 .cover-photo.main{inset:5% 7% 7% 18%;transform:rotate(5deg)}
 .cover-photo.side{width:43%;height:54%;left:0;top:27%;transform:rotate(-9deg);z-index:3}
 .cover-photo.side img{object-position:center}
-.memory-photo{width:min(88%,520px);height:min(65vh,570px);left:50%;top:50%;transform:translate(-50%,-50%) rotate(-2deg);padding:13px 13px 58px}
-.memory-photo:nth-child(2n){transform:translate(-50%,-50%) rotate(2deg)}
+.memory-photo{position:relative;transform:rotate(-2deg);padding:9px 9px 0;max-width:92%;min-width:0}
+.memory-photo img{height:auto;width:auto;max-width:100%;max-height:min(600px,calc(94cqh - 58px));margin:auto;object-fit:contain}
+.memory-photo .photo-title{position:static;font-size:clamp(1.4rem,3.4cqh,2.1rem);line-height:1.1;padding:5px 0 7px}
 .memory-copy h1,.final-copy h1{font:400 clamp(3.7rem,6vw,6.2rem)/.92 var(--serif);letter-spacing:-.04em}
 .memory-copy h1 em,.final-copy h1 em{color:var(--berry)}
 .memory-number{display:block;margin-bottom:8px;font:900 clamp(5.5rem,8vw,8.5rem)/.7 var(--serif);color:#efb3c1;opacity:.55}
+.memory-number::after{content:"♡";display:inline-block;margin-left:.25em;color:var(--coral);font-size:.34em;vertical-align:top;animation:heartPulse 2.2s ease-in-out infinite}
 .photo-title{position:absolute;left:12px;right:12px;bottom:8px;text-align:center;font:400 2.15rem/1.1 var(--hand);color:var(--berry)}
 .memory-copy .message{font-size:1.12rem}
 .nav-row{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-top:18px}
@@ -65,13 +76,18 @@ h1,h2,p,figure{margin:0}
 .dots{display:flex;gap:7px}
 .dots i{width:7px;height:7px;border-radius:50%;background:#d7aeb3}
 .dots i.current{width:24px;border-radius:8px;background:var(--berry)}
+.dots i.current{animation:dotPulse 2s ease-in-out infinite}
 .signature{color:var(--berry);font:2rem/1 var(--hand)}
 #song-audio{display:none}
 .swipe-hint{position:absolute;right:0;bottom:7px;color:#9d7c85;font-size:.78rem}
-.final-letter{justify-self:center;width:min(88%,460px);padding:38px 36px;background:#fffdf8;border:1px solid #ead2cd;border-radius:3px;box-shadow:0 18px 45px #783d5929;transform:rotate(2deg)}
+.slide.final{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;align-items:start;scrollbar-color:var(--rule) transparent}
+.final-copy,.final-letter{margin-block:auto}
+.final-copy{position:sticky;top:16px;margin-block:0}
+.final-letter{justify-self:center;width:min(94%,560px);padding:clamp(20px,3vw,38px);background:#fffdf8;border:1px solid #ead2cd;border-radius:3px;box-shadow:0 18px 45px #783d5929}
 .final-letter p{margin:0 0 14px;line-height:1.75}
 .final-letter .salutation,.final-letter .signed{font:2.6rem/1 var(--hand);color:var(--berry)}
 .final-letter .signed{text-align:right;margin:24px 0 0}
+.final-letter .primary{margin:24px auto 0;font-size:1rem}
 @media(max-width:700px){
   .shell{width:calc(100% - 28px)}
   .masthead{height:66px}.wordmark{font-size:1.35rem}.brandmark{width:34px;height:32px}.music-switch{width:44px;height:44px;padding:0;justify-content:center}.music-switch span{display:none}
@@ -79,15 +95,16 @@ h1,h2,p,figure{margin:0}
   .cover h1{font-size:clamp(4.2rem,18vw,6rem);line-height:.82}.cover-message{margin:18px 0;font-size:.96rem;max-width:340px}
   .cover-art{height:31vh;min-height:220px}.cover-photo.main{inset:3% 7% 3% 23%}.cover-photo.side{width:43%;height:58%;left:2%;top:23%}.cover-photo{padding:7px 7px 31px}
   .primary{min-height:52px;padding:11px 21px}
-  .memory-copy{order:1}.memory-number{display:inline;margin-right:8px;font-size:3.5rem}.memory-copy h1{display:inline;font-size:2.8rem}.memory-copy .eyebrow{margin-bottom:9px}.memory-copy .message{margin:10px 0 0;font-size:.93rem;line-height:1.55}
-  .memory-photo{order:2;position:relative;width:min(78%,320px);height:44vh;max-height:390px;left:auto;top:auto;transform:rotate(-2deg);margin:0 auto;padding:8px 8px 43px}
-  .slide.active-memory .memory-photo{animation-name:photoInMobile}
-  @keyframes photoInMobile{from{opacity:0;transform:translateY(14px) rotate(-6deg) scale(.96)}to{opacity:1;transform:translateY(0) rotate(-2deg) scale(1)}}
-  .memory-photo:nth-child(2n){transform:rotate(2deg)}
+  .slide.memory{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);align-items:stretch}
+  .memory-copy{order:1}.memory-number{display:inline;margin-right:8px;font-size:3.5rem}.memory-copy h1{display:inline;font-size:2.8rem}.memory-copy .eyebrow{margin-bottom:9px}.memory-copy .message{margin:10px 0 0;font-size:1rem;line-height:1.5}
+  .photo-space{order:2}
+  .slide.memory::before{top:64%;width:min(86vw,400px)}
   .photo-title{font-size:1.7rem;bottom:7px}
   .nav-row{position:static;justify-content:flex-start;margin:10px 0 0}.arrow{width:42px;height:42px}
-  .letter-footer{height:58px}.signature{font-size:1.55rem}.progress{gap:8px}.dots i{width:5px;height:5px}.dots i.current{width:16px}.swipe-hint{display:none}
-  .final-copy h1{font-size:3.2rem}.final-copy .message{margin:14px 0;font-size:.95rem}.final-letter{width:92%;padding:24px 22px}.final-letter p{font-size:.91rem;line-height:1.58}.final-letter .salutation,.final-letter .signed{font-size:2.1rem}
+  .letter-footer{height:58px;gap:8px}.signature{font-size:1.4rem;white-space:nowrap}.progress{gap:6px;min-width:0}.dots{gap:2px}.dots i{width:4px;height:4px}.dots i.current{width:10px}.swipe-hint{display:none}
+  .slide.final{display:block;padding:22px 4px}
+  .final-copy{position:static}
+  .final-copy h1{font-size:3.2rem}.final-copy .message{margin:14px 0;font-size:1rem}.final-letter{width:100%;margin-top:20px;padding:22px}.final-letter p{line-height:1.58}.final-letter .salutation,.final-letter .signed{font-size:2.1rem}
 }
 @media(max-width:700px) and (max-height:700px) and (orientation:portrait){
   .cover-art{height:25vh;min-height:145px}
@@ -95,25 +112,18 @@ h1,h2,p,figure{margin:0}
   .cover-message{margin:12px 0;font-size:.92rem;line-height:1.5}
   .slide.memory{gap:8px;padding:8px 2px}
   .memory-copy h1{font-size:clamp(2rem,9vw,2.6rem)}
-  .memory-copy .message{font-size:.88rem;line-height:1.4}
-  .memory-photo{height:36vh;max-height:275px}
+  .memory-copy .message{line-height:1.4}
   .nav-row{margin-top:8px}
   .letter-footer{height:52px}
-  .slide:not(.memory):not(.cover){gap:8px;padding:8px 2px}
   .final-copy .eyebrow{margin-bottom:6px}
   .final-copy h1{font-size:clamp(2.4rem,10vw,3.2rem)}
-  .final-copy .message{margin:8px 0;font-size:.82rem;line-height:1.35}
-  .final-letter{padding:10px 12px;transform:none}
-  .final-letter p{margin-bottom:6px;font-size:.78rem;line-height:1.3}
-  .final-letter .salutation,.final-letter .signed{font-size:1.7rem}
-  .final-letter .signed{margin-top:8px}
 }
-@media(max-width:700px) and (max-height:600px) and (orientation:landscape){
+@media(max-height:600px) and (orientation:landscape){
   .masthead{height:52px}
   .wordmark{font-size:1.2rem}
   .brandmark{width:30px;height:28px}
   .music-switch{width:40px;height:40px}
-  .slide,.slide.memory,.cover{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:12px;padding:7px 0}
+  .slide,.slide.memory,.cover{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);align-items:center;gap:12px;padding:7px 0}
   .cover-copy{order:0}
   .cover h1{font-size:clamp(2.25rem,10vh,3.2rem);line-height:.86}
   .cover-message{margin:8px 0;font-size:.82rem;line-height:1.4}
@@ -121,21 +131,23 @@ h1,h2,p,figure{margin:0}
   .cover-photo{padding:6px 6px 26px}
   .cover-photo.main{inset:4% 5% 4% 20%}
   .cover-photo.side{width:42%;height:54%;left:0;top:24%}
-  .memory-photo{order:0;width:min(100%,300px);height:calc(100% - 12px);max-height:240px;min-height:0;padding:7px 7px 36px}
+  .photo-space{order:0}
+  .slide.memory::before{top:50%;width:min(44vw,300px)}
   .memory-copy{order:1;min-width:0}
   .memory-number{display:block;margin:0 0 5px;font-size:clamp(2rem,7vh,2.8rem)}
   .memory-copy h1{display:block;font-size:clamp(1.5rem,5vh,2.2rem);line-height:1}
   .memory-copy .eyebrow{margin-bottom:6px;font-size:.62rem}
-  .memory-copy .message{margin:7px 0 0;font-size:.8rem;line-height:1.35}
+  .memory-copy .message{margin:7px 0 0;font-size:1rem;line-height:1.32}
   .nav-row{position:static;justify-content:flex-start;margin-top:8px}
   .arrow{width:36px;height:36px;font-size:1.4rem}
+  .slide.final{display:grid;grid-template-rows:auto;padding:16px 6px}
   .final-copy h1{font-size:clamp(2rem,7vh,3rem)}
   .final-copy .message{margin:8px 0;font-size:.82rem}
-  .final-letter{width:100%;padding:8px 10px;transform:none}
-  .final-letter p{margin-bottom:3px;font-size:.68rem;line-height:1.2}
-  .final-letter .salutation,.final-letter .signed{font-size:1.25rem}
-  .final-letter .signed{margin-top:5px}
+  .final-letter{width:100%;margin-top:0;padding:14px}
   .letter-footer{height:46px}
   .signature{font-size:1.35rem}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-height:390px) and (orientation:landscape){
+  .memory-number{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

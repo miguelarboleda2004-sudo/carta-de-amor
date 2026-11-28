@@ -1,25 +1,25 @@
 "use strict";
 
 const memories = [
-  [0, "Tú conmigo", "Hay fotos que parecen pequeñas, pero guardan todo lo bonito de un instante contigo."],
-  [1, "Nuestra selfie", "Esta sonrisa ya es mi lugar favorito. Siempre encuentro paz cuando estamos juntos."],
-  [2, "Un poquito más cerca", "Siempre quiero estar así: cerca, riéndonos y haciendo planes sin prisa."],
-  [3, "Ese besito", "Un beso tuyo tiene la capacidad de arreglarme cualquier día."],
-  [4, "Qué par de miradas", "Mirándote así me doy cuenta de que tenerte cerca es una suerte inmensa."],
-  [5, "Mi compañía", "Contigo hasta sentarnos debajo de unas plantas se convierte en un recuerdo perfecto."],
-  [6, "Mis dos ternuras", "Estas fotos con nuestras tonterías son las que más quiero guardar para siempre."],
-  [7, "Uno más para la cámara", "Podemos mandarle besos al mundo entero, porque mi corazón ya sabe a quién pertenece."],
-  [8, "Así de serios", "Intentamos hacer la pose seria, pero contigo hasta el silencio termina en risa."],
-  [9, "Te vi por encima", "Una mirada tuya por encima de los lentes y mi corazón pierde otra vez."],
-  [10, "Sin soltarnos", "No necesito más que apoyarme en ti y sentir que todo está bien."],
-  [11, "Un abrazo de esos", "Cuando me abrazas así, quisiera que el mundo se detuviera unos minutos."],
-  [12, "Aguanta la risa", "Nuestra manera de hacer locuras es una de mis cosas favoritas de nosotros."],
-  [13, "Cerquita de ti", "Cada lugar se siente mejor si es contigo y te puedo tener cerca."],
-  [14, "Al solecito", "Sentados bajo este cielo entendí que los días simples contigo son los más especiales."],
-  [15, "Que salgamos los dos", "No importa la pose ni la cámara: lo bonito eres tú, yo y esta historia que estamos haciendo."],
-  [16, "A tu ladito", "Mi lugar seguro tiene tu nombre, tu risa y el sonido de tu voz."],
-  [17, "Cinco minutos más", "Quiero quedarme contigo cinco minutos más… y después otros cinco, y otros mil."],
-  [18, "Qué bonito coincidir", "De todos los caminos posibles, me encanta que el mío terminó encontrándose contigo."]
+  [0, "Tan cerquita", "Mirar esta foto me recuerda lo fácil que es sentirme cerca de ti. Si pudiera guardar una sensación, sería esta: tu rostro junto al mío y la calma de saber que estás aquí."],
+  [1, "Tú y yo frente al espejo", "Tú tirándole un besito al espejo y yo con una sonrisa que me ocupa media cara. Creo que el espejo me delató. Así me pongo cuando estás conmigo."],
+  [2, "Cabezas juntitas", "Aquí nuestras caras casi no caben en la foto y, aun así, yo quisiera acercarme un poquito más. Hay una ternura enorme en estar así, sin dejar espacio entre los dos."],
+  [3, "Ese besito", "Tu sonrisa, mi beso en tu mejilla y ese instante que quisiera repetir cuando te extraño. Ojalá nunca se te olvide cuánto me gusta hacerte reír así."],
+  [4, "Nuestras caritas", "Los dos intentamos poner cara seria. Ahora miro tus cejas, después las mías, y se me escapa la risa. Cómo me gusta tener a alguien con quien jugar así."],
+  [5, "Debajo de las hojas", "En el techo se ven las hojas y detrás de ti asoma un pedacito de azul. Yo salí con esa sonrisa chiquita que me da cuando te arrimas para que quepamos los dos."],
+  [6, "Con el pequeñito", "Nosotros descansando juntitos y el pequeñito apareciendo en medio del abrazo. Este recuerdo tiene esa paz sencilla que quisiera llevar conmigo a todas partes."],
+  [7, "Sin posar", "Entre las muecas, los besos al aire y nuestras poses improvisadas, esta foto se siente tan nuestra. Gracias por hacer que hasta no hacer nada juntos sea especial."],
+  [8, "Pura complicidad", "Tú sacando la lengua y yo levantando el pulgar como si acabáramos de hacer la mejor foto del mundo. La miro otra vez y, ¿sabes qué? Para mí sí es de las mejores."],
+  [9, "Tu mirada con lentes", "Tu mirada por encima de los lentes y esa carita pícara me pueden. Es imposible no sonreír cada vez que vuelvo a encontrarme con esta versión tan tuya."],
+  [10, "Hombro con hombro", "Me gusta ese mechón que te cae en la frente y cómo se juntan nuestros hombros en la foto. Cuando salimos, siempre termino buscando el sitio a tu lado."],
+  [11, "Mi lugar seguro", "Así, abrazaditos, todo lo demás puede esperar. Me gusta poder descansar en tus brazos y sentir que, por un ratito, el mundo está en su sitio."],
+  [12, "Tu carita traviesa", "Tu mueca traviesa y mi cara pegada a la tuya: esta foto me recuerda que contigo hasta las tonterías se convierten en ternura."],
+  [13, "En mi hombro", "Apoyaste la cabeza en mi hombro justo para la foto. Me dan ganas de decirle al que sale ahí que se quede quieto un ratico más. Todavía te tengo cerquita cuando la miro."],
+  [14, "Al solecito", "Hay tanto cielo azul encima de nosotros y yo apenas ocupé una esquinita para salir contigo. Si me preguntas dónde me gustaría estar hoy, te señalaría ese pedacito de pasto."],
+  [15, "Nuestro abrazo", "Frente al espejo quedó nuestro abrazo completo. Me encanta vernos así, encontrándonos en medio de un día cualquiera y eligiéndonos sin decir mucho."],
+  [16, "Rato de mimos", "Con nuestras toallas y las caritas relajadas, hasta este ratito tranquilo se volvió un recuerdo que me da ternura. Qué bonito es compartir lo cotidiano."],
+  [17, "Me quedo aquí", "Tú con la cara apoyada en mí y yo con los ojos casi cerrados. Hay algo de ese ratito que quisiera para los dos cada noche, así dure lo que dura una canción."],
+  [18, "Qué bonito coincidir", "Estamos tan juntitos que pareciera que no existe nada más alrededor. Si pudiera quedarme dentro de una foto, escogería una en la que estés tú."]
 ];
 
 const page = document.querySelector("#page");
@@ -34,76 +34,63 @@ let step = 0;
 let songRequested = false;
 let muted = false;
 let touchStartX = 0;
+let touchStartY = 0;
 
 function photoPath(number) {
   return "recuerdos/" + String(number).padStart(2, "0") + ".webp";
 }
 
-function coverSlide() {
-  return `<article class="slide cover" aria-labelledby="cover-title">
-    <div class="cover-copy">
-      <p class="eyebrow"><span></span>De mí, para ti</p>
-      <h1 id="cover-title" tabindex="-1">Te guardo <em>aquí</em></h1>
-      <p class="cover-message">Amor, junté algunas de nuestras fotos y los mensajes que me gustaría darte cuando las vuelvas a mirar.</p>
-      <button class="primary" id="start-letter" type="button">
-        <svg class="icon" aria-hidden="true"><use href="#play"/></svg>
-        Comenzar con música
-      </button>
-    </div>
-    <div class="cover-art" aria-label="Dos fotos nuestras">
-      <figure class="cover-photo main"><img src="${photoPath(1)}" alt="Nuestra selfie frente al espejo"><figcaption class="photo-title">Tú y yo ♡</figcaption></figure>
-      <figure class="cover-photo side"><img src="${photoPath(14)}" alt="Sentados juntos sobre el pasto"><figcaption class="photo-title">Al solecito</figcaption></figure>
-    </div>
-  </article>`;
-}
-
 function memorySlide(memory, index) {
   const [id, title, message] = memory;
   return `<article class="slide memory" aria-labelledby="memory-${index}">
-    <figure class="memory-photo">
+    <div class="photo-space"><figure class="memory-photo">
       <img src="${photoPath(id)}" alt="${title}">
       <figcaption class="photo-title">${title}</figcaption>
-    </figure>
+    </figure></div>
     <div class="memory-copy">
       <span class="memory-number">${String(index + 1).padStart(2, "0")}</span>
       <h1 id="memory-${index}" tabindex="-1">${title}</h1>
-      <p class="eyebrow"><span></span>Un recuerdo bonito</p>
       <p class="message">${message}</p>
       <div class="nav-row">
-        <button class="arrow" type="button" data-direction="-1" aria-label="Foto anterior" ${index === 0 ? "disabled" : ""}>‹</button>
-        <button class="arrow" type="button" data-direction="1" aria-label="Foto siguiente">›</button>
+        <button class="arrow" type="button" data-direction="-1" aria-label="${index === 0 ? "Volver a la portada" : "Foto anterior"}">‹</button>
+        <button class="arrow" type="button" data-direction="1" aria-label="${index === memories.length - 1 ? "Leer la carta final" : "Foto siguiente"}">›</button>
       </div>
     </div>
   </article>`;
 }
 
 function finalSlide() {
-  return `<article class="slide" aria-labelledby="final-title">
+  return `<article class="slide final" aria-labelledby="final-title">
     <div class="final-copy">
       <p class="eyebrow"><span></span>Mi última nota</p>
       <h1 id="final-title" tabindex="-1">Siempre, <em>tú</em></h1>
-      <p class="message">Me quedan fotos por tomar contigo, canciones por compartirte y muchos besos pendientes.</p>
-      <button class="primary" id="replay-letter" type="button">Volver al principio</button>
+      <p class="message">Y antes de que termine esta carta, quiero que te quedes con algo que estas fotos no alcanzan a decir.</p>
     </div>
     <div class="final-letter">
       <p class="salutation">Mi amor,</p>
-      <p>De todas estas fotos, las que más quiero son las que casi olvidaríamos. La mueca, la pose rara, la foto tomada sin pensar. Ahí estamos como somos de verdad.</p>
-      <p>Cuando me extrañes, vuelve a esta cartita. Te espero con un abrazo largo.</p>
-      <p class="signed">Te amo, mi vida ♡</p>
+      <p>Mientras escogía estas fotos me quedé un buen rato en la del pasto. El cielo ocupa casi toda la foto y nosotros apenas un pedacito. Y aun así, si hoy me dejaran volver a cualquier lugar, escogería ese pedacito a tu lado.</p>
+      <p>Después llegué a la del espejo, esa en la que estamos abrazados y el celular nos tapa un poquito. Me dieron ganas de meterme en la foto y pedirte «otro ratico». A veces es más fácil pedirte ese minuto que explicarte lo que quiero decirte de verdad. En tus brazos descanso, amor. Gracias por darme un lugar así.</p>
+      <p>Quiero aprender a cuidarte con esa misma ternura. Escucharte hasta el final cuando tengas mucho que contar. Guardarte el puesto a mi lado. Y cuando tengas un día en el que hasta hablar te cueste, acercarme, darte la mano y quedarme el tiempo que necesites.</p>
+      <p>Me hace ilusión pensar que algún día vamos a volver a mirar estas fotos juntos. Seguro nos reímos de alguna pose. Yo espero estar lo bastante cerca para darte otro beso en la mejilla y verte sonreír como en esa foto que tanto me gusta.</p>
+      <p class="signed">Te amo, mi amor.<br>¿Me regalas otro ratico contigo? ♡</p>
+      <button class="primary" id="replay-letter" type="button">Volver al principio</button>
     </div>
   </article>`;
 }
 
 function render() {
-  const slides = [coverSlide(), ...memories.map(memorySlide), finalSlide()];
-  page.innerHTML = '<div class="deck"><div class="track">' + slides.join("") + '</div></div>';
+  page.querySelector(".track").insertAdjacentHTML("beforeend", memories.map(memorySlide).join("") + finalSlide());
   updatePosition(false);
   page.querySelector(".track").addEventListener("touchstart", event => {
     touchStartX = event.changedTouches[0].clientX;
+    touchStartY = event.changedTouches[0].clientY;
   }, { passive: true });
   page.querySelector(".track").addEventListener("touchend", event => {
     const distance = event.changedTouches[0].clientX - touchStartX;
-    if (Math.abs(distance) > 55) go(step + (distance < 0 ? 1 : -1));
+    const vertical = event.changedTouches[0].clientY - touchStartY;
+    if (Math.abs(distance) > 55 && Math.abs(distance) > Math.abs(vertical) * 1.3) {
+      go(step + (distance < 0 ? 1 : -1));
+    }
   }, { passive: true });
 }
 
@@ -115,15 +102,21 @@ function updatePosition(animate = true) {
   const names = ["Portada", ...memories.map((_, i) => `Foto ${i + 1}`), "Última nota"];
   footerLabel.textContent = names[step];
   dots.innerHTML = names.map((_, i) => `<i class="${i === step ? "current" : ""}"></i>`).join("");
-  const heading = page.querySelectorAll(".slide")[step]?.querySelector("h1");
-  if (animate) heading?.focus({ preventScroll: true });
-  page.querySelectorAll(".slide").forEach((slide, index) => slide.classList.toggle("active-memory", step === index && step > 0));
-  const arrows = page.querySelectorAll("[data-direction]");
-  arrows.forEach(button => button.disabled = false);
+  const slides = track.children;
+  for (const [index, slide] of Array.from(slides).entries()) {
+    slide.inert = index !== step;
+    slide.classList.toggle("active-memory", index === step && step > 0);
+  }
+  if (animate) {
+    slides[step].scrollTop = 0;
+    slides[step].querySelector("h1").focus({ preventScroll: true });
+  }
 }
 
 function go(nextStep) {
-  step = Math.max(0, Math.min(memories.length + 1, nextStep));
+  const next = Math.max(0, Math.min(memories.length + 1, nextStep));
+  if (next === step) return;
+  step = next;
   updatePosition();
 }
 
@@ -166,13 +159,14 @@ page.addEventListener("click", event => {
 });
 
 document.addEventListener("keydown", event => {
+  if (step === memories.length + 1 && (event.key === "PageDown" || event.key === "PageUp")) return;
   if (event.key === "ArrowRight" || event.key === "PageDown") go(step + 1);
   if (event.key === "ArrowLeft" || event.key === "PageUp") go(step - 1);
 });
 
 let wheelLocked = false;
 page.addEventListener("wheel", event => {
-  if (wheelLocked || Math.abs(event.deltaY) < 20) return;
+  if (step === memories.length + 1 || wheelLocked || Math.abs(event.deltaY) < 20) return;
   wheelLocked = true;
   go(step + (event.deltaY > 0 ? 1 : -1));
   window.setTimeout(() => wheelLocked = false, 700);
