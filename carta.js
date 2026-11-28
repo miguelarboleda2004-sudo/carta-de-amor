@@ -142,52 +142,50 @@ function startSong() {
 
 function createYouTubePlayer() {
   songRequested = true;
-  const createPlayer = () => {
-    youtubePlayer = new YT.Player("player", {
-      height: "1",
-      width: "1",
-      videoId: "7SsmyjVF1Oo",
-      playerVars: {
-        autoplay: 1,
-        playsinline: 1,
-        rel: 0,
-        origin: location.origin,
-        controls: 0,
-        disablekb: 1
-      },
-      events: {
-        onReady: event => {
-          event.target.setVolume(100);
-          if (muted) event.target.mute();
-          event.target.playVideo();
-        }
-      }
-    });
-  };
+  const url = new URL("https://www.youtube-nocookie.com/embed/7SsmyjVF1Oo");
+  url.search = new URLSearchParams({
+    autoplay: "1",
+    mute: "0",
+    playsinline: "1",
+    rel: "0",
+    enablejsapi: "1",
+    controls: "0",
+    disablekb: "1",
+    origin: location.origin
+  });
 
-  if (window.YT?.Player) {
-    createPlayer();
-  } else {
-    window.onYouTubeIframeAPIReady = () => {
-      youtubeApiReady = true;
-      createPlayer();
-    };
-    const script = document.createElement("script");
-    script.src = "https://www.youtube.com/iframe_api";
-    document.head.append(script);
-  }
+  const frame = document.createElement("iframe");
+  frame.title = "Ya Borracho de Herencia de Grandes";
+  frame.allow = "autoplay; encrypted-media; picture-in-picture";
+  frame.referrerPolicy = "strict-origin-when-cross-origin";
+  frame.src = url.href;
+  frame.onload = () => {
+    sendPostCommand("unMute");
+    sendPostCommand("setVolume", [100]);
+    sendPostCommand("playVideo");
+  };
+  player.replaceChildren(frame);
+  youtubePlayer = frame;
 }
 
 function sendPlayerCommand(command) {
-  if (!youtubePlayer) return;
-  if (command === "mute") youtubePlayer.mute();
-  if (command === "unMute") youtubePlayer.unMute();
-  if (command === "pauseVideo") youtubePlayer.pauseVideo();
+  if (command === "mute") sendPostCommand("mute");
+  if (command === "unMute") sendPostCommand("unMute");
+  if (command === "pauseVideo") sendPostCommand("pauseVideo");
+  if (command === "playVideo") sendPostCommand("playVideo");
+}
+
+function sendPostCommand(func, args = []) {
+  youtubePlayer?.contentWindow?.postMessage(JSON.stringify({
+    event: "command",
+    func,
+    args
+  }), "https://www.youtube-nocookie.com");
 }
 
 musicButton.addEventListener("click", () => {
   if (!songRequested) return startSong();
-  if (youtubePlayer?.playVideo) youtubePlayer.playVideo();
+  sendPlayerCommand("playVideo");
   muted = !muted;
   sendPlayerCommand(muted ? "mute" : "unMute");
   muteButton.textContent = muted ? "♪" : "I";
