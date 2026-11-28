@@ -27,17 +27,13 @@ const footerLabel = document.querySelector("#where");
 const dots = document.querySelector("#dots");
 const musicButton = document.querySelector("#music-switch");
 const musicLabel = document.querySelector("#music-label");
-const songPanel = document.querySelector("#song-panel");
-const player = document.querySelector("#player");
-const muteButton = document.querySelector("#mute-song");
-const stopButton = document.querySelector("#stop-song");
+const songAudio = document.querySelector("#song-audio");
 const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 let step = 0;
 let songRequested = false;
 let muted = false;
 let touchStartX = 0;
-let youtubePlayer = null;
 
 function photoPath(number) {
   return "recuerdos/" + String(number).padStart(2, "0") + ".webp";
@@ -132,66 +128,28 @@ function go(nextStep) {
 }
 
 function startSong() {
-  if (!youtubePlayer) {
-    const url = new URL("https://www.youtube-nocookie.com/embed/7SsmyjVF1Oo");
-    url.search = new URLSearchParams({
-      autoplay: "1",
-      mute: "0",
-      playsinline: "1",
-      rel: "0",
-      controls: "1",
-      enablejsapi: "1",
-      origin: location.origin
-    });
-    youtubePlayer = document.createElement("iframe");
-    youtubePlayer.title = "Ya Borracho de Herencia de Grandes. Usa los controles para reproducir o activar sonido.";
-    youtubePlayer.allow = "autoplay; encrypted-media; picture-in-picture";
-    youtubePlayer.referrerPolicy = "strict-origin-when-cross-origin";
-    youtubePlayer.src = url.href;
-    player.replaceChildren(youtubePlayer);
-  } else {
-    muted = false;
-    sendSongCommand("playVideo");
-    sendSongCommand("unMute");
-  }
-  songRequested = true;
-  songPanel.classList.remove("hidden-by-default");
-  musicButton.setAttribute("aria-expanded", "true");
+  muted = false;
+  songAudio.muted = false;
+  musicButton.setAttribute("aria-pressed", "true");
   musicButton.setAttribute("aria-label", "Silenciar canción");
   musicLabel.textContent = "Silenciar";
-}
-
-function sendSongCommand(func) {
-  youtubePlayer?.contentWindow?.postMessage(JSON.stringify({
-    event: "command",
-    func,
-    args: []
-  }), "https://www.youtube-nocookie.com");
+  songAudio.play().then(() => {
+    songRequested = true;
+  }).catch(error => {
+    songRequested = false;
+    musicLabel.textContent = "Reintentar música";
+    musicButton.setAttribute("aria-label", "Reintentar reproducción");
+    console.error("No se pudo reproducir Ya Borracho.", error);
+  });
 }
 
 musicButton.addEventListener("click", () => {
-  if (!songRequested || songPanel.classList.contains("hidden-by-default")) return startSong();
+  if (!songRequested) return startSong();
   muted = !muted;
-  sendSongCommand(muted ? "mute" : "unMute");
-  if (!muted) sendSongCommand("playVideo");
-  muteButton.textContent = muted ? "♪" : "I";
-  muteButton.setAttribute("aria-label", muted ? "Activar sonido" : "Silenciar canción");
+  songAudio.muted = muted;
+  musicButton.setAttribute("aria-pressed", String(!muted));
   musicButton.setAttribute("aria-label", muted ? "Activar sonido" : "Silenciar canción");
   musicLabel.textContent = muted ? "Activar sonido" : "Silenciar";
-});
-
-muteButton.addEventListener("click", () => musicButton.click());
-
-stopButton.addEventListener("click", () => {
-  muted = true;
-  sendSongCommand("pauseVideo");
-  sendSongCommand("mute");
-  muteButton.textContent = "♪";
-  muteButton.setAttribute("aria-label", "Activar sonido");
-  songPanel.classList.add("hidden-by-default");
-  musicButton.setAttribute("aria-expanded", "false");
-  musicButton.setAttribute("aria-label", "Reproducir nuestra canción");
-  musicLabel.textContent = "Nuestra canción";
 });
 
 page.addEventListener("click", event => {
